@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#07151a">
+<title>VICE COUNTY — Open World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game"><canvas id="world"></canvas>
+  <div class="vignette"></div>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">V</span><span><b>VICE COUNTY</b><small>STATE OF SUNSHINE</small></span></a><div class="top-center"><span class="live-dot"></span><span>FREE ROAM</span><i></i><span id="district">PALM HEIGHTS</span></div><div class="top-actions"><button id="soundBtn" class="icon-button" aria-label="Toggle sound">♫</button><button id="pauseBtn" class="icon-button" aria-label="Pause">Ⅱ</button></div></header>
+  <section class="mission-card"><div class="eyebrow"><span class="mission-icon">✦</span> CURRENT JOB <span class="mission-tag">STORY</span></div><h1 id="missionTitle">A LONG WAY HOME</h1><p id="missionText">Pick up the keys. The coast is calling.</p><div class="mission-progress"><span id="missionStatus">OBJECTIVE 01 / 03</span><span class="progress-track"><i id="progressFill"></i></span></div></section>
+  <div class="objective" id="objective"><span class="objective-ping"></span><span><b>KEYS TO THE CITY</b><small>Head to the marked location</small></span><strong id="distance">248 m</strong></div>
+  <div class="right-stack"><div class="weather-pill"><span id="weatherIcon">☀</span><span id="weatherName">CLEAR</span><i></i><span id="temperature">29°</span></div><div class="minimap-wrap"><canvas id="minimap" width="190" height="190"></canvas><div class="map-label">VICE COUNTY <span>GPS</span></div><div class="map-compass">N</div></div><button id="mapBtn" class="map-expand">＋ &nbsp; EXPAND MAP</button></div>
+  <div class="bottom-left"><div class="status-card"><div class="avatar"><span id="avatarInitial">M</span></div><div class="status-info"><b id="characterName">MARCUS REED</b><div class="bars"><span class="health-icon">+</span><div class="bar"><i id="healthFill"></i></div><span class="stamina-icon">ϟ</span><div class="bar stamina"><i id="staminaFill"></i></div></div></div><div class="cash"><small>BALANCE</small><b id="cash">$ 2,450</b></div></div><div class="location"><span class="location-line"></span><span id="locationText">OCEAN DRIVE&nbsp; · &nbsp;PALM HEIGHTS</span></div></div>
+  <div class="bottom-right"><div class="vehicle-hud" id="vehicleHud"><div class="speed"><b id="speed">00</b><small>MPH</small></div><div class="vehicle-data"><b id="vehicleName">SENTINEL GT</b><span><i></i> ENGINE <strong id="engineState">IDLE</strong></span></div><div class="gear">P</div></div><div class="controls-hint" id="controlsHint"><kbd>W A S D</kbd> MOVE <span>·</span> <kbd>E</kbd> INTERACT <span>·</span> <kbd>Q</kbd> SWITCH</div></div>
+  <div class="toast" id="toast"></div>
+  <div class="interaction" id="interaction"><span class="keycap">E</span><span id="interactionText">ENTER VEHICLE</span></div>
+  <div class="touch-controls" id="touchControls"><div class="dpad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><div class="touch-actions"><button data-action="interact">E<br><small>USE</small></button><button data-action="switch">Q<br><small>SWAP</small></button><button data-action="boost">ϟ<br><small>GO</small></button></div></div>
+  <div class="overlay" id="pauseOverlay"><div class="menu-panel"><div class="eyebrow">VICE COUNTY / PAUSED</div><h2>Take a breath.</h2><p>Your story is right where you left it.</p><div class="menu-row"><label>GRAPHICS QUALITY</label><select id="quality"><option>Low</option><option>Medium</option><option selected>High</option><option>Ultra</option></select></div><div class="menu-row"><label>WEATHER</label><select id="weatherSelect"><option value="clear">Clear skies</option><option value="rain">Rain shower</option><option value="storm">Tropical storm</option><option value="night">Deep night</option></select></div><div class="menu-row"><label>WORLD TIME</label><span id="timeLabel">18:42</span></div><div class="menu-buttons"><button class="primary" id="resumeBtn">BACK TO THE CITY <span>→</span></button><button id="saveBtn">SAVE GAME</button><button id="loadBtn">LOAD SAVE</button></div><div class="menu-foot">AUTOSAVE ON &nbsp;·&nbsp; PROGRESS STORED LOCALLY</div></div></div>
+  <div class="map-overlay" id="mapOverlay"><div class="map-panel"><button id="closeMap">×</button><div class="eyebrow">VICE COUNTY / FIELD MAP</div><h2>Find your way.</h2><canvas id="bigmap" width="600" height="440"></canvas><div class="map-legend"><span><i class="you-dot"></i> YOU ARE HERE</span><span><i class="mission-dot"></i> STORY OBJECTIVE</span><span>◉ &nbsp;SAFEHOUSE</span></div></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+<script src="game.js"></script>
+</body></html>
